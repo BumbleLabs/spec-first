@@ -16,6 +16,7 @@ Everything written about how to work in this repository, in one index. What the 
 ## Look up one kind of artifact
 
 The guide for each artifact is the README of the directory that holds it, beside its template.
+All five artifact types use the same [Simplified Technical English rules](../specification/README.md#simplified-technical-english).
 
 | Artifact | Answers | Guide |
 |---|---|---|

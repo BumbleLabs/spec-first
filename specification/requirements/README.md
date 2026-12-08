@@ -124,6 +124,10 @@ Consequences:
 
 ### Requirement language
 
+Write all new prose in baselines, amendments, and consolidations in
+[Simplified Technical English](../README.md#simplified-technical-english).
+Copy existing requirement text verbatim when you retire a requirement or consolidate documents.
+
 Use RFC 2119 keywords consistently:
 
 - **SHALL** — mandatory. The system is non-conforming without it.
@@ -256,7 +260,8 @@ relitigate them. This repository takes the process defaults:
 | Requirement sources | Three: a feature, a decision record, or the existing software. `ratified` requires citing one of the first two |
 | Category tags | Type tags + `domain:` tags combined in one field |
 | Domain tag source | The code's package structure |
-| Requirement language | RFC 2119 |
+| Specification prose | [Simplified Technical English](../README.md#simplified-technical-english) |
+| Requirement statement format | RFC 2119 keywords |
 | Amendment style | Re-emit the full block with incremented revision |
 | Infrastructure scope | Included, tagged `infrastructure` |
 | Granularity | Specific; `feature` parents over `functional` children |

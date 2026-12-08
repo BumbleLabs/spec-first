@@ -17,7 +17,7 @@
 
 ## Goal
 
-<!-- One or two sentences: what problem does this epic solve? -->
+<!-- Write all epic prose in Simplified Technical English. State the problem this epic solves in one or two sentences. -->
 
 ## Scope
 

@@ -5,6 +5,9 @@ problem is being solved, who benefits, and what the outcome looks like from a bu
 Technical detail belongs in requirements, epics, and stories, not here; technical *reasoning* belongs in a
 [decision record](../decisions/README.md).
 
+Write every feature file in [Simplified Technical English](../README.md#simplified-technical-english).
+Name the people who benefit and describe the result they can observe.
+
 A feature file is one of the two things that can ratify a requirement. A requirement is `ratified` when it
 cites a feature file in its `features` field or an accepted decision record in its `decisions` field; see
 [requirement sources](../requirements/README.md#status-values-and-the-three-sources).

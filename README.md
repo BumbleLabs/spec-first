@@ -5,6 +5,9 @@ creates, and the plan to build it are written and approved as Markdown in the re
 and stay beside the code afterwards. Every artifact is designed to be read and written by both people and AI
 coding agents.
 
+Write every feature file, decision record, requirements document, epic README, and story file in
+[Simplified Technical English](specification/README.md#simplified-technical-english).
+
 ## Start here
 
 | You want to | Go to |
@@ -92,7 +95,8 @@ way until someone writes down the reason for it.
 ## Try it
 
 The process is run by three agent skills in [`.claude/skills/`](.claude/skills/README.md). Claude Code loads
-them when you open the repository.
+them when you open the repository. The project also configures Claude Code to use
+[Simplified Technical English in its replies](.claude/output-styles/simplified-technical-english.md).
 
 | Skill | Run it | What it does |
 |---|---|---|

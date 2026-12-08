@@ -14,6 +14,11 @@ rather than read are skills in `.claude/skills/`:
 | `extract-requirements` | Code exists and no baseline does. Not the case here today |
 | `consolidate-requirements` | The user asks to compact the requirements corpus |
 
+Use Simplified Technical English in all replies. Claude Code uses the project's
+[output style](.claude/output-styles/simplified-technical-english.md) by default. Apply the
+[same writing rules](specification/README.md#simplified-technical-english) to every feature file, decision
+record, requirements document, epic README, and story file.
+
 ## Project context
 
 The skills hold no project details; they read them from here. Nothing is decided yet. When the user decides
@@ -77,6 +82,7 @@ The same content deliberately appears in several files. Change every place in th
 
 | Content | Appears in |
 |---|---|
+| Simplified Technical English | `specification/README.md` defines the rule. The artifact guides and templates, agent instructions, and Claude output style apply it. |
 | The three requirement sources and the `ratified` rule | `README.md`, `specification/requirements/README.md`, `specification/decisions/README.md`, `specification/features/README.md`, the `refine-change` and `extract-requirements` skills, `docs/process/end-to-end-workflow.md`, `docs/agent-instructions/README.md` and `requirements.md` |
 | Decision record fields, status, immutability | `specification/decisions/README.md`, `decision-template.md`, `docs/examples/tideline/specification/decisions/`, `docs/agent-instructions/decisions.md` |
 | Requirement block shape and field rules | `specification/requirements/README.md`, `specification/requirements/templates/` (block and consolidation), `docs/examples/tideline/specification/requirements/`, `docs/agent-instructions/requirements.md` |

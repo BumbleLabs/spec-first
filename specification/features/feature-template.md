@@ -12,6 +12,7 @@
 ## Business Value
 
 <!--
+Write all feature prose in Simplified Technical English. Use the same term for each capability throughout the file.
 Describe the problem this feature solves and who benefits. Write from the perspective of the business or the
 end user, not the implementation. A good entry answers:
 
@@ -19,9 +20,9 @@ end user, not the implementation. A good entry answers:
   - Who is affected (customers, partners, internal operators)?
   - What is the measurable or observable improvement once this feature is live?
 
-Example: "Customers who buy a downloadable product currently receive a permanent link by email, which is
-routinely shared. This feature issues expiring, per-customer download links, protecting sellers' revenue
-while keeping purchases accessible from the customer's account."
+Example: "Customers receive a permanent download link by email. They often share the link. The system will
+give each customer a download link that expires. This protects sellers' revenue. Customers can still download
+their purchases from their accounts."
 -->
 
 ## Description
@@ -44,7 +45,7 @@ Ask: "Could a non-engineer confirm this is true by using the product or reviewin
 
 Example:
   - [ ] A customer can re-download a purchased file from their account page without contacting support
-  - [ ] A download link stops working 72 hours after it was issued
+  - [ ] A download link expires 72 hours after the system issues it
   - [ ] Support tickets about "lost download links" fall measurably within one month of launch
 -->
 
@@ -74,8 +75,8 @@ Anything assumed during planning that is not yet confirmed by implementation or 
 decision. Flag each so it can be revisited. Write "None." if there are none.
 
 Example:
-  > ⚠️ **Assumption:** Every digital product has exactly one downloadable asset. Multi-file products have
-  > not been specified and may need a follow-up decision.
+  > ⚠️ **Assumption:** Each digital product has one file. We may need a separate decision for products with
+  > more than one file.
 -->
 
 > ⚠️ **Assumption:** ...

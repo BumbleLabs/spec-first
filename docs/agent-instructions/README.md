@@ -38,6 +38,8 @@ guide: what to do and in what order. The guides hold the rationale. A person new
    requirements that cited the old one.
 8. **Close the audit trail.** A story is not complete until Files Modified is filled from `git diff
    --name-only` and committed with the code.
+9. **Use [Simplified Technical English](../../specification/README.md#simplified-technical-english).**
+   Write the prose in every feature file, decision record, requirements document, epic README, and story file in this style.
 
 ## Which documents change how
 

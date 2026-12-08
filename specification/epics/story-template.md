@@ -14,6 +14,8 @@
 
 ## Acceptance Criteria
 
+<!-- Write all story prose in Simplified Technical English. Give each criterion one result that a reviewer can check. -->
+
 - [ ] <!-- Criterion 1 -->
 - [ ] <!-- Criterion 2 -->
 - [ ] All existing tests pass with no behaviour changes outside this story's scope
