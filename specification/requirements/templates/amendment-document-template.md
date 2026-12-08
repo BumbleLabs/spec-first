@@ -12,14 +12,15 @@
 | amended-by | — |
 
 <!--
+Write new or revised prose in Simplified Technical English. Keep the original normative text in retired blocks.
 One or two paragraphs: what change this amendment captures, which feature (FEAT-XXXX) it relates to if any,
 or which decision record (ADR-NNNN), and a pointer to that file. Every requirement added by an amendment is
 `ratified` and cites at least one feature or accepted decision.
 
 If this amendment revises earlier requirements, add a dated note summarising why, e.g.:
 
-> **Revision note (YYYY-MM-DD):** After the first production deployment the data shape changed. REQ-0121 and
-> REQ-0123 are revised to revision 2; the revision 1 text is superseded.
+> **Revision note (YYYY-MM-DD):** The data format changed after the first production deployment. Revision 2
+> replaces revision 1 for REQ-0121 and REQ-0123.
 -->
 
 See [`specification/features/<domain>/<feature>.md`](../features/<domain>/<feature>.md) for the business-facing description.

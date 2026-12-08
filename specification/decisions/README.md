@@ -5,6 +5,9 @@ adoption of a design pattern, a choice of technology, a stance on telemetry and 
 posture. It answers the technology-facing *why*, the way a [feature](../features/README.md) answers the
 business-facing *why*.
 
+Write every decision record in [Simplified Technical English](../README.md#simplified-technical-english).
+Give each option a clear name. Use that name when you explain the decision.
+
 ## Decisions are one of two things that ratify a requirement
 
 Every requirement has exactly one of three sources:

@@ -12,7 +12,7 @@ Ask, do not assume. Record each answer in the decisions log in `specification/re
 | Where the directories live | `specification/` at the repo root, holding `features/`, `decisions/`, `requirements/`, `epics/` |
 | ID format | Flat sequential `REQ-NNNN` / `FEAT-XXXX` / `ADR-NNNN` (document-scoped if many branches author in parallel) |
 | Domain tag table | Derived from top-level modules or packages |
-| Requirement language | RFC 2119 |
+| Requirement statement format | RFC 2119 keywords |
 | Feature flag platform and naming | Whatever the codebase already uses; define one before the first epic |
 | Consolidation trigger | Every N amendments, or each release |
 | Who may move an epic `draft` → `ready` | Any reviewer other than the author |
@@ -36,13 +36,17 @@ repository's own. Do not copy `docs/examples/`.
 ## 3. Install skills and instructions
 
 - Copy `.claude/skills/` (`refine-change`, `extract-requirements`, `consolidate-requirements`). For a tool other than Claude Code, put each `SKILL.md` where the tool loads prompts from and adjust the frontmatter.
+- For Claude Code, copy the [output style](../../.claude/output-styles/simplified-technical-english.md)
+  to the same path in the new repository. Set `"outputStyle": "Simplified Technical English"` in
+  `.claude/settings.json`. If the file does not exist, copy the [project settings](../../.claude/settings.json).
 - Copy `docs/process/` and `docs/agent-instructions/`; skills and READMEs link to them.
 - Write a **Project context** section in `CLAUDE.md` or `AGENTS.md`: stack, architectural style, flag
   convention. The skills read project details from there and hold none themselves.
 - If the directories live somewhere other than `specification/`, correct every path in one pass.
 - Add a short section to `CLAUDE.md` or `AGENTS.md` pointing at the process and stating the rules: never edit
   an existing requirements document; use the `refine-change` skill before planning a change; record Files
-  Modified in each story.
+  Modified in each story. Require [Simplified Technical English](../../specification/README.md#simplified-technical-english)
+  in every feature file, decision record, requirements document, epic README, and story file.
 
 ## 4. Extract the baseline
 

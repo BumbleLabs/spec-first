@@ -12,6 +12,25 @@ New to the repository? Start with [`../docs/getting-started.md`](../docs/getting
 | [`requirements/`](requirements/README.md) | **What** | The normative, numbered corpus (`REQ-NNNN`): a baseline plus dated amendments, and the document templates | Appending a new amendment; nothing is ever edited |
 | [`epics/`](epics/README.md) | **How** | One folder per epic, each holding small, ordered stories, and the epic and story templates | Editing in place as work proceeds |
 
+## Simplified Technical English
+
+Write every feature file, decision record, requirements document, epic README, and story file in
+**Simplified Technical English (STE)**. Use these rules when you write or revise prose in any section,
+including summaries, assumptions, and acceptance criteria.
+
+- Use short sentences. Express one idea per sentence.
+- Use active voice. Name the person or system that performs the action. For instructions, start with a verb.
+- Use words from the STE dictionary with their approved meanings. Use the same technical name for the same item.
+- Keep exact identifiers, field names, paths, and code. In requirements, use the RFC 2119 keywords
+  `SHALL`, `SHOULD`, and `MAY` to express the intended level of obligation.
+
+A requirement can state the condition, the actor, and the required action in one sentence.
+
+> When a download link expires, the system SHALL reject requests that use that link.
+
+When you consolidate requirements or retire a requirement, copy the required source text exactly.
+For the full writing rules and dictionary, see [ASD-STE100](https://www.asd-ste100.org/).
+
 ## Where a requirement comes from
 
 | Source | Status | The requirement cites |

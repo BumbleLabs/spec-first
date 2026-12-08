@@ -15,15 +15,16 @@
 ## Context
 
 <!--
+Write all decision record prose in Simplified Technical English. Name the person or system that performs each action.
 The forces that make a decision necessary. Describe the problem and the constraints, not the solution.
 
   - What is the situation today, and what is wrong or missing?
   - What constraints apply (scale, team, existing technology, compliance, cost)?
   - Why does this need deciding now?
 
-Example: "The payment provider delivers each notification at least once and retries on any non-2xx response.
-Three handlers currently process notifications, and each guards against duplicates differently, one of them
-with a read-then-write check that is unsafe under concurrency."
+Example: "The payment provider delivers each notification at least once. It retries delivery after any
+non-2xx response. Three handlers check for duplicates in different ways. One handler reads the record before
+it writes. Two requests can pass this check at the same time."
 -->
 
 ## Options Considered
@@ -41,9 +42,8 @@ Describe the rejected options fairly; a future reader should see why they were t
 <!--
 The choice, in one or two sentences, active voice. One decision per record.
 
-Example: "We will make every handler of an externally delivered notification idempotent, and enforce that
-with a database unique constraint on the notification's natural key rather than with application-level
-checks."
+Example: "Each handler will apply the effects of an external notification only once. We will enforce this rule with a
+unique constraint on the notification's natural key in the database."
 -->
 
 We will ...

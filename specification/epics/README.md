@@ -8,6 +8,10 @@ Unlike requirements, epics and stories are **point-in-time** documents. They are
 accurately describe what was understood when the work was planned and executed. They do not use the amendment
 model.
 
+Write every epic README and story file in [Simplified Technical English](../README.md#simplified-technical-english).
+Give each implementation instruction its own sentence. Write each acceptance criterion as a result that a
+reviewer can check.
+
 ## Directory layout
 
 ```

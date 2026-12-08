@@ -11,10 +11,12 @@
 | supersedes | — |
 | amended-by | — |
 
-This document is the baseline requirements corpus for <application name>. Requirements marked `extracted`
-were inferred from implementation; requirements marked `ratified` cite the feature file or accepted decision record that
-justifies them. This document is permanent and is never edited after it is written; all changes are captured in dated
-amendment documents.
+<!-- Write all baseline prose in Simplified Technical English. Use the required RFC 2119 keywords in requirement statements. -->
+
+This document lists the baseline requirements for <application name>. Requirements with the status `extracted`
+describe behaviour found in the implementation. Each requirement with the status `ratified` cites a feature
+or an accepted decision that supports it. Keep this baseline as published. Record later changes in dated
+amendments.
 
 See [`specification/requirements/README.md`](README.md) for the amendment model, template format, and category taxonomy.
 

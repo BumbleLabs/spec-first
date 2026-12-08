@@ -11,10 +11,12 @@
 | supersedes | `YYYYMMDDHHNN-baseline-requirements` · `YYYYMMDDHHNN-first-amendment` · `YYYYMMDDHHNN-second-amendment` |
 | amended-by | — |
 
-This document materialises the current effective state of every requirement defined in the documents listed in
-`supersedes`, which have been moved to [`specification/requirements/archive/`](archive/). No requirement's meaning was
-changed by this consolidation. To determine the current state of any requirement, read this document and then
-apply any amendment documents with a later timestamp, in filename order.
+<!-- Write new prose in Simplified Technical English. Copy the source text of each requirement exactly. -->
+
+This document gives the latest state of each requirement from the documents in `supersedes`. The
+[`specification/requirements/archive/`](archive/) directory contains those documents. Each requirement keeps
+its original meaning. To find the current state of a requirement, start with this document. Apply amendments
+with a later timestamp in filename order.
 
 See [`specification/requirements/README.md`](README.md) for the amendment model, template format, and category taxonomy.
 
