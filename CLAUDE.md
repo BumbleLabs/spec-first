@@ -102,7 +102,7 @@ not been changed.
 | # | Open point | How the digest handles it |
 |---|---|---|
 | 1 | The concurrent-branches guide recommends a `specification/requirements/next-req-id` counter file, placeholder `REQ-????` IDs, and reading open merge requests in pre-flight. The requirements README, the workflow guide, and the templates do not mention them (the `refine-change` skill applies them), and the counter file does not exist here | Counter file is the allocation authority **if it exists**; otherwise the newest document's `next-req-id`. Late allocation is always applied |
-| 2 | The adoption guide has the validator fail on any gap in the ID sequence; the concurrent-branches guide allows gaps listed in a known-skips file whose name and location are never defined | Gaps need a recorded reason; the file is left to be defined |
+| 2 | The repository has no agreed file format for recording permitted ID gaps | Review gaps by hand until the team defines the format |
 | 3 | The features README says a feature file is created when implementation begins; the workflow creates it in Step 0, before requirements are drafted | Treated as the same moment: starting a refinement is the start of the work, and the file is created `in-progress` |
-| 4 | No validator, link checker, or renumber script exists yet, though the guides describe them | Checks are done by hand against the list in `docs/agent-instructions/id-allocation.md` |
+| 4 | Index checks and a renumber script are still open | Run the [specification validator](specification/requirements/README.md#validate-the-specification). Review the remaining checks in `docs/agent-instructions/id-allocation.md` |
 | 5 | Three structural decisions are unrecorded: flag platform and naming, consolidation trigger, who may move an epic to `ready` | Ask the user before the first epic and record the answers in the decisions log |

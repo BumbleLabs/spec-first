@@ -67,8 +67,8 @@ cannot land without a human looking at it. That is the Django leaf-node check, i
 
 ### 2. A validator in CI
 
-A small script, run on every merge request and on `main`, that parses all documents in `specification/requirements/` and
-fails on:
+Run the [specification validator](../../specification/requirements/README.md#validate-the-specification)
+on every pull request and on `main`. Review the sequential IDs for the following problems.
 
 - the same `REQ-NNNN` defined in two different documents with `revision: 1` (a true collision; the same ID
   legitimately appears in several documents only as increasing revisions);
@@ -78,7 +78,7 @@ fails on:
 - dangling `parents`, `retired-by`, `features`, or `decisions` references;
 - a `ratified` requirement citing no feature or decision, or an `extracted` one citing either;
 - a requirement citing a decision record whose status is not `accepted`;
-- any change to a document that is not the newest one in the directory, other than moves to `archive/`;
+- a change to any published requirements document, including the newest, except a byte-identical move to `archive/`;
 - a `FEAT-XXXX` or `ADR-NNNN` in its index without a file, or a file without a row.
 
 The counter file catches most collisions at merge time; the validator catches the ones that slip through a

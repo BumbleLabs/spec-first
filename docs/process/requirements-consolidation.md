@@ -97,7 +97,7 @@ onto it, which usually means moving their link paths and nothing else.
 3. Write the consolidation document from the template.
 4. Move folded documents to `archive/`; add an archive README index.
 5. Repoint links across the repository.
-6. Verify the invariants; run the validator if one exists.
+6. Verify the invariants. Run the [specification validator](../../specification/requirements/README.md#validate-the-specification) with the history check.
 7. Report counts and candidate cleanups for a follow-up amendment.
 
 The full procedure is the skill itself, run as `/consolidate-requirements`:

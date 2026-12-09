@@ -106,7 +106,7 @@ Re-parse the consolidation document and confirm:
 - [ ] Every `parents` and `retired-by` reference resolves within the consolidation.
 - [ ] `requirement-count` and `next-req-id` are correct.
 - [ ] No file outside `specification/requirements/` changed except link paths.
-- [ ] The repository's requirements validator (if present) passes.
+- [ ] The [specification validator](../../../specification/requirements/README.md#validate-the-specification) passes with the history check.
 
 ### 6. Report
 

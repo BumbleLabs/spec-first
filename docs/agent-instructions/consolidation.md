@@ -48,7 +48,8 @@ handled afterwards by an ordinary amendment, never during consolidation.
    `specification/requirements/archive/README.md`, one line per document pointing at the consolidation.
 5. **Repoint.** Update the directory listing in `specification/requirements/README.md`. Grep features, epics, stories,
    decisions, and agent instruction files for links to the archived documents and fix the paths.
-6. **Verify** the invariants by re-parsing the result. Run the validator if there is one. Confirm no file
+6. **Verify** the invariants by re-parsing the result. Run the
+   [specification validator](../../specification/requirements/README.md#validate-the-specification) with the history check. Confirm no file
    outside `specification/requirements/` changed except for link paths.
 7. **Report:** documents folded, active and retired counts, size before and after, candidate cleanups, and
    anything uncertain.

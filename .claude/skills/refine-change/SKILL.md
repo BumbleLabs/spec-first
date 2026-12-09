@@ -154,7 +154,8 @@ Then draft one new amendment in `specification/requirements/`, following
    - **in conflict** (resolve before going further);
    - **citing a decision superseded in Step 0** (revise to cite the new record, or retire);
    - **duplicated** in meaning under another ID, including in open merge requests.
-2. **Assign real IDs** now, per `docs/agent-instructions/id-allocation.md`.
+2. **Assign real IDs** now, per `docs/agent-instructions/id-allocation.md`. Run the
+   [specification validator](../../../specification/requirements/README.md#validate-the-specification) before review.
 3. **Present the complete set** in final formatted form, including every re-emitted block.
 4. **Ask:**
    > *"Here are the [N] requirements I've drafted for this change, along with [M] existing requirements that

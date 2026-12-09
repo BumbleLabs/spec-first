@@ -58,9 +58,11 @@ Check the decisions log in `specification/requirements/README.md` before assumin
 | Many long-lived branches or unattended agents | Document-scoped `REQ-<doc-timestamp>-<ordinal>`, e.g. `REQ-202603101500-03`; no counter, no renumbering |
 | Millisecond-timestamp IDs | Not used |
 
-## What the validator enforces
+## Check before review
 
-If the repository has one, expect it to fail on:
+Run the [specification validator](../../specification/requirements/README.md#validate-the-specification)
+before presenting an amendment. Use `--base` to include the published history check.
+Use the following checks when you review sequential IDs.
 
 - the same ID at `revision: 1` in two documents;
 - a later block whose `revision` is not greater than the earlier one;
@@ -69,7 +71,7 @@ If the repository has one, expect it to fail on:
 - dangling `parents`, `retired-by`, `features`, or `decisions` references;
 - a `ratified` requirement citing no feature or decision, or an `extracted` one citing either;
 - a requirement citing a decision that is not `accepted`;
-- any change to a requirements document other than the newest, apart from moves to `archive/`;
+- a change to any published requirements document, including the newest, except a byte-identical move to `archive/`;
 - a feature or decision index row without a file, or a file without a row.
 
-Run it before presenting an amendment.
+Check index consistency and any permitted ID gaps during review.

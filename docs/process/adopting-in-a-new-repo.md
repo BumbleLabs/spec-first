@@ -84,16 +84,13 @@ requirements to be `extracted`, and expect to split a few over-broad ones.
 
 ## 6. Add guardrails
 
-Lightweight automation pays for itself quickly:
+Copy the [validator scripts](../../scripts/), their [tests](../../tests/), and the
+[pull request workflow](../../.github/workflows/validate-specification.yml) to the same paths.
+If your repository uses a different default branch, update the workflow's push trigger and the base
+branch in the [local validation command](../../specification/requirements/README.md#validate-the-specification).
 
-- **A validator** (CI step or pre-commit hook) that parses every requirements document and fails on duplicate
-  IDs, gaps in the sequence, unresolved `parents` or `retired-by` references, unknown status or tag values,
-  `next-req-id` disagreeing with the highest ID present, edits to a document that is not the newest one, a
-  `ratified` requirement citing no feature or decision, an `extracted` one citing either, or a cited decision
-  that is not `accepted`.
-- **A link checker** for `references` paths.
-- **An index check** that every feature file and decision record has a row in its index and every row has a
-  file.
+For additional checks, define the policy for gaps in the ID sequence, check the project-specific tags,
+and compare each feature and decision index with its files.
 
 See [docs/process/concurrent-branches-and-id-collisions.md](concurrent-branches-and-id-collisions.md) for the
 validator's role in collision detection.
