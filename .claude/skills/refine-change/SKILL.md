@@ -1,6 +1,6 @@
 ---
 name: refine-change
-description: Take a proposed change to the software through the specification-first loop - establish its feature or decision record, refine it into ratified requirements, plan an epic of small stories, then implement them, stopping for human approval at each gate. Use whenever the user proposes, discusses, scopes, plans, or asks to build, fix, or alter anything under src/, before any code is written.
+description: Refine a proposed product change, including a bug fix or a change to product behaviour, implementation, architecture, or runtime configuration. Use it even when the proposal changes only a specification file. For process maintenance or execution of a ready story in a human-approved epic, follow the applicable guide directly.
 ---
 
 # Refine a change
@@ -10,10 +10,25 @@ Drive a planning conversation from an idea to approved, implemented work. The ar
 and finally `src/`.
 
 ```
-pre-flight → Step 0 source [gate] → Step 1 requirements [gate] → Step 2 epic [gate] → Step 3 build → Step 4 close
+Step 0 source [gate] → Step 1 requirements [gate] → Step 2 epic [gate] → Step 3 build → Step 4 close
 ```
 
 The rationale for each step is in `docs/process/end-to-end-workflow.md`. This file is the procedure.
+
+## Choose the starting point
+
+- **Approved story.** If a human has approved the epic and the requested work fits its `ready` story,
+  go directly to [Step 3](#step-3-implementation). Take any new product scope through Step 0.
+- **Product change.** Start at Step 0 for a new capability, a fix, or a change to product architecture,
+  runtime behaviour, or implementation. This includes a runtime default set in configuration and an architecture
+  change proposed in a decision record. If a request also includes process maintenance, apply all three
+  approval gates to its product change.
+- **Process maintenance only.** For a change such as fixing a typo in a template, read the applicable guide
+  and edit the process files directly. Use the [task index](../../../docs/agent-instructions/README.md) to find the guide.
+
+For a new product refinement, check for a baseline or consolidation. If neither exists and the product
+already has code, run `extract-requirements` first. If both the product code and corpus are absent,
+this refinement creates the baseline in Step 1.
 
 ## Stance
 
@@ -33,27 +48,7 @@ Each gate needs an explicit yes from a human. Silence, enthusiasm, or a change o
 |---|---|
 | Feature file confirmed, or decision record accepted | Draft requirements |
 | Requirement set approved | Create an epic or a story |
-| Epic moved from `draft` to `ready` by a human | Write anything under `src/` |
-
-## Pre-flight: load context
-
-Do not begin the discussion until this is loaded.
-
-1. **Requirements corpus.** Read the most recent consolidation document in `specification/requirements/` if
-   one exists, otherwise the baseline (`*-baseline-requirements.md`). Then read every amendment after it, in
-   filename order. For each ID, the last block read is the current one.
-2. **Next ID.** Note it as `docs/agent-instructions/id-allocation.md` describes. Do not assign numbers yet.
-3. **Open work.** If other branches are active, read the amendment files in their open merge requests too.
-4. **Indexes.** Read `specification/features/feature-index.md` and
-   `specification/decisions/decision-index.md`, and every `accepted` decision record that touches the domains
-   under discussion.
-5. **Conventions.** Read the READMEs of `specification/features/`, `specification/decisions/`,
-   `specification/requirements/`, and `specification/epics/`, and the feature, decision, epic, and story
-   templates beside them.
-
-**If there is no corpus yet:** with no existing code, this refinement writes the baseline instead of an
-amendment. Name it `…-baseline-requirements.md`, set `type: baseline`, and start at `REQ-0001`. With existing
-code and no baseline, stop and use the `extract-requirements` skill first.
+| Epic moved from `draft` to `ready` by a human | Implement the product change, including runtime configuration or changes under `src/` |
 
 ## Step 0: establish the source
 
@@ -65,6 +60,11 @@ feature file or an accepted decision record. So establish what the change rests 
 
 A change may take more than one branch. It must take at least one. If the user wants to skip this step for
 "just a technical change", that is branch C: the reason for the change is the decision to record.
+
+For a business capability, use `specification/features/feature-index.md` to find the features involved.
+Use `specification/decisions/decision-index.md` to find accepted decisions that apply to the affected domains.
+Read the relevant records and the directory README for each kind of record you use. Open its template when
+creating a record.
 
 ### Branch A: new feature
 
@@ -128,6 +128,19 @@ technology choices: anything whose justification is technical rather than a busi
 
 ## Step 1: requirements
 
+After the human confirms the feature or accepts the decision, load the requirements context:
+
+1. Read `specification/requirements/README.md`. For an existing corpus, start with the latest consolidation,
+   or the baseline if none exists. Apply every live amendment it does not cover, in filename order. This
+   includes amendments after a consolidation's cutoff even if they predate the consolidation file. For each ID,
+   use the last block read.
+2. Read the amendment files in open pull requests for concurrent work. Consult
+   [ID allocation](../../../docs/agent-instructions/id-allocation.md) to find the next available ID.
+3. In `specification/requirements/templates/`, open `requirement-block-template.md` and the document template
+   for this change. Use `amendment-document-template.md` for an existing corpus. For the first refinement
+   with no code or corpus, use `baseline-document-template.md`, set `type: baseline`, name the document
+   `YYYYMMDDHHNN-baseline-requirements.md`, and allocate from `REQ-0001` at the gate.
+
 Refine the discussion into requirements, functional and non-functional. Step 1 is not complete until you have
 explicitly asked about each of these:
 
@@ -136,8 +149,7 @@ explicitly asked about each of these:
 - **Observability.** Which logs, metrics, or traces are needed to operate this in production?
 - **Backward compatibility.** Does this break an API contract, a cached structure, or a client integration?
 
-Then draft one new amendment in `specification/requirements/`, following
-`specification/requirements/README.md` and the templates in `specification/requirements/templates/`:
+Draft the requirements document in `specification/requirements/`:
 
 - **File name:** `YYYYMMDDHHNN-<kebab-case-description>.md`.
 - **IDs:** placeholders (`REQ-????`) until just before the gate.
@@ -148,13 +160,15 @@ Then draft one new amendment in `specification/requirements/`, following
 
 ## Gate: requirements → planning
 
-1. **Check every new requirement against the corpus** and say explicitly which existing requirements are:
+1. **Refresh the comparison.** Fetch the default branch. Read any new corpus changes and refresh the
+   amendment files from open pull requests. Check each new requirement against the full current corpus and
+   the open amendments. Identify which requirements are:
    - **superseded or retired** by a new one (re-emit with `status: retired` and `retired-by`);
    - **depended on** (reference in `parents`);
    - **in conflict** (resolve before going further);
    - **citing a decision superseded in Step 0** (revise to cite the new record, or retire);
    - **duplicated** in meaning under another ID, including in open merge requests.
-2. **Assign real IDs** now, per `docs/agent-instructions/id-allocation.md`. Run the
+2. **Assign real IDs** from the refreshed allocation source, per `docs/agent-instructions/id-allocation.md`. Run the
    [specification validator](../../../specification/requirements/README.md#validate-the-specification) before review.
 3. **Present the complete set** in final formatted form, including every re-emitted block.
 4. **Ask:**
@@ -162,14 +176,13 @@ Then draft one new amendment in `specification/requirements/`, following
    > are affected. Do you approve these requirements as written, or are there corrections needed before I
    > begin implementation planning?"*
 
-The amendment and its feature file or decision record may merge as soon as they are approved. They are
+The requirements document and its feature file or decision record may merge as soon as they are approved. They are
 decisions and do not wait for code.
 
 ## Step 2: implementation planning
 
-Implementation is carried out by a coding agent with a bounded context window, so the plan is made of small,
-self-contained changes. `specification/epics/README.md` is the authority on epic and story structure, naming,
-metadata, and lifecycle.
+After the human approves the requirements, read `specification/epics/README.md` and its
+`epic-readme-template.md` and `story-template.md`. Plan small, self-contained changes.
 
 1. **Define the feature flag.** Every epic that introduces new behaviour is gated behind a flag unless its
    Constraints section says why not. Record in the epic's metadata and Constraints:

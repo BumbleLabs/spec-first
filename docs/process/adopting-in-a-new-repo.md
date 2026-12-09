@@ -68,8 +68,11 @@ Add a short section to the repository's agent instructions file (`CLAUDE.md`, `A
 Business value lives in `specification/features/` (FEAT-XXXX), technical decisions in
 `specification/decisions/` (ADR-NNNN), normative requirements in `specification/requirements/` (REQ-NNNN,
 append-only baseline + amendments), and implementation plans in `specification/epics/`. A requirement is
-`ratified` only if it cites a feature or an accepted decision; otherwise it is `extracted`. Before planning any change, use the `refine-change` skill
-and follow its steps. Never edit an existing requirements document; write a new amendment. In each story,
+`ratified` only if it cites a feature or an accepted decision; otherwise it is `extracted`.
+Use `refine-change` for proposed changes to the product, including fixes and technical decisions.
+Edit process guides and templates directly when the work affects only the process. For a human-approved
+`ready` story, follow the story execution procedure in `specification/epics/README.md`.
+Record changes to published requirements in a new amendment. In each story,
 record the checks, their results, and the changed paths. Task-by-task rules are in `docs/agent-instructions/`.
 
 Use Simplified Technical English in every feature file, decision record, requirements document, epic README,

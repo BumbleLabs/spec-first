@@ -29,7 +29,9 @@ Open the repository in the agent and say what you want, in ordinary language:
 > Customers who buy software should receive a license key by email.
 
 In Claude Code, the `refine-change` skill starts by itself. You can also start it with `/refine-change`. The
-agent reads the existing specification first, and it writes no code yet.
+agent first looks for the feature or decision that explains the request. After you confirm that source,
+it reads the current requirements and checks for conflicts. It opens the epic and story templates
+after you approve the requirements.
 
 ### 2. Say why: a feature or a decision
 

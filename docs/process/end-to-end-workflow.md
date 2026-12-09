@@ -1,11 +1,10 @@
 # End-to-End Workflow
 
-This document ties the pieces together. There are two distinct motions: a one-time **bootstrap** that
-establishes the baseline from an existing codebase, and a repeating **refinement loop** that turns each new
-change into a feature or decision record, requirements, and an epic.
+Use **bootstrap** to establish the first baseline for an existing product. Use the **refinement loop** to
+agree on new or changed product requirements and plan their implementation.
 
 ```
- BOOTSTRAP (once)                    REFINEMENT LOOP (every change)
+ BOOTSTRAP (once)                    REFINEMENT LOOP (product changes)
  ────────────────                    ──────────────────────────────
  existing code                       natural-language discussion
           │                                     │
@@ -68,19 +67,17 @@ Every requirement in it is `ratified`.
 
 ## Part 2: The refinement loop
 
-Driven by the [`refine-change`](../../.claude/skills/refine-change/SKILL.md) skill, which Claude Code loads
-when a change is proposed (or on `/refine-change`). The skill is written for an AI agent acting as a
-skeptical architect, but a human facilitator can follow the same steps.
+Use the [`refine-change`](../../.claude/skills/refine-change/SKILL.md) skill for a new or changed product
+requirement. This includes requests to change product behaviour, change its architecture, or implement a
+change in `src/` that an approved story does not cover. For example, a request to expire download links
+starts refinement. If a ready story in an approved epic covers the request, go to [Step 3](#step-3-implementation).
 
-### Pre-flight: load context
+Handle maintenance of the process directly. For example, fix a typo in the story template in place. When a
+request includes both maintenance and a product change, apply the refinement gates to the product change.
 
-Before any discussion, the facilitator reads:
-
-1. The baseline, then every amendment in filename order (or the latest consolidation and the amendments after
-   it). Note the `next-req-id`.
-2. `specification/features/feature-index.md` and `specification/decisions/decision-index.md`, and the accepted
-   decision records that touch the domains under discussion.
-3. The four directory READMEs and the templates.
+At the start of refinement, check whether product code exists and whether the corpus has a baseline or
+consolidation. If code exists without a corpus, [bootstrap the baseline](#part-1-bootstrap-a-baseline)
+first. With an empty product and corpus, start at Step 0 and write the baseline at Step 1.
 
 ### Step 0: Establish the source
 
@@ -88,17 +85,29 @@ A requirement is `ratified` only by citing a feature file or an accepted decisio
 established before any requirement is written. Ask: *is this change in service of a business capability, a
 technical decision, or both?*
 
+Use the [feature index](../../specification/features/feature-index.md) or
+[decision index](../../specification/decisions/decision-index.md) to find the relevant records. Read both
+indexes if both sources apply. Open the matching records and any accepted decisions that constrain the
+change. Read the guide for each artifact you will write or update. Open its template when creating a record.
+
 | Branch | Action | Gate |
 |---|---|---|
 | **A. New feature** | Elicit business value, description, success criteria, scope, assumptions. Assign the next FEAT ID. Draft the feature file and index row. | User confirms the feature file before Step 1 |
 | **B. Existing feature** | Identify the feature. Discuss what changes. Edit the feature file in place. | User confirms the updated file before Step 1 |
 | **C. New decision** | Infrastructure, security hardening, performance, observability, patterns, technology. Elicit context, options, decision, consequences. Assign the next ADR ID. Draft the record as `proposed` with its index row. | User accepts the record; it becomes `accepted` before Step 1 |
-| **D. Existing decision** | Identify the accepted record and confirm the change conforms to it. If the decision itself is changing, take branch C with a superseding record instead. | None beyond confirming the record applies |
+| **D. Existing decision** | Identify the accepted record and confirm the change conforms to it. If the decision itself is changing, take branch C with a superseding record instead. | User confirms the accepted record applies before Step 1 |
 
 A change may take more than one branch, and must take at least one. There is no path to Step 1 without a
 feature or a decision.
 
 ### Step 1: Requirements refinement
+
+After the user confirms the source, read the full effective requirements if a corpus exists. Start with the latest
+consolidation, or the baseline if the corpus has no consolidation. Apply all live amendments in filename
+order. Include amendments left outside a consolidation by its cut-off, even if their timestamps precede
+the consolidation. For each ID, use the last revision in this sequence. Review amendment files in open
+pull requests for overlapping work. Read the requirements guide and the templates for the block and the
+document you will draft.
 
 Turn the discussion into requirements. Probe for both functional and non-functional concerns. Do not consider
 Step 1 complete until these have been explicitly asked:
@@ -108,23 +117,28 @@ Step 1 complete until these have been explicitly asked:
 - **Observability.** What logs, metrics, or traces are needed to operate it?
 - **Backward compatibility.** Does this break an API contract, a cached structure, or a client?
 
-Then draft a new amendment document:
+Then draft a new amendment, or the first baseline for an empty product:
 
 - Filename `YYYYMMDDHHNN-<kebab-description>.md`.
-- IDs continue from the pre-flight `next-req-id`.
+- Use `REQ-????` for new IDs until the review below.
 - Every requirement is `ratified`.
 - Every requirement cites its source: `features` where Step 0 took branch A or B, `decisions` where it took
   branch C or D, both where both apply.
 
 ### Gate: Step 1 → Step 2
 
-1. **Present the complete draft requirement set** in final formatted form.
-2. **Check for conflicts and dependencies** against the loaded corpus. Call out explicitly:
+1. **Refresh the conflict check.** Fetch the default branch. Check for changes to the effective corpus and
+   amendments in open pull requests since drafting began. Resolve duplicate or conflicting requirements.
+   Identify the following relationships:
    - existing requirements **superseded or retired** by the change (re-emit them with `status: retired` and
      `retired-by`);
    - existing requirements the change **depends on** (reference in `parents`);
    - existing requirements the change **conflicts with** (must be resolved before proceeding);
    - existing requirements citing a decision record **superseded** in Step 0 (revise or retire them).
+2. **Allocate IDs and present the complete draft.** Check the current counter, or the effective
+   `next-req-id` if there is no counter. Assign the new IDs now and run the
+   [checks before review](../agent-instructions/id-allocation.md#check-before-review). Present the
+   formatted requirements and the existing IDs they affect.
 3. **Ask for explicit approval**: *"Here are the N requirements I've drafted, and M existing requirements
    that are affected. Do you approve these as written, or are corrections needed before implementation
    planning?"*
@@ -132,6 +146,9 @@ Then draft a new amendment document:
 Nothing in Step 2 begins until the user says yes.
 
 ### Step 2: Implementation planning
+
+After the user approves the requirements, open the [epic and story guide](../../specification/epics/README.md).
+Use the epic README template to draft the plan. Open the story template when you break the plan into stories.
 
 1. **Define the feature flag**: name, default state, removal criteria. Record it in the epic README.
 2. **Create the epic** folder and README with `lifecycle: draft`, linking the parent requirements, features,
@@ -161,7 +178,7 @@ After the last required story merges, close the epic and update its records.
 
 ## Part 3: Periodic consolidation
 
-As amendments accumulate, the pre-flight read gets long. When the corpus crosses a threshold you choose (a
+As amendments accumulate, the requirements review takes longer. When the corpus crosses a threshold you choose (a
 number of amendments, a total size, or a release boundary), run the
 [`consolidate-requirements`](../../.claude/skills/consolidate-requirements/SKILL.md) skill. It produces a single
 consolidation document that becomes the new starting point for reads, moves the folded documents to

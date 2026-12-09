@@ -22,8 +22,9 @@ gives a total ordering, which is what makes "apply amendments in filename order"
 
 ## The amendment model
 
-To know the **current state** of any requirement, read the baseline and then apply each amendment in filename
-order. This is analogous to reading a git log.
+To find the **current state** of a requirement, read the latest consolidation, or the baseline if there is
+no consolidation. Then apply each live amendment in filename order. A live amendment is a dated amendment
+in this directory outside `archive/`.
 
 Amendment documents:
 
@@ -44,9 +45,9 @@ All requirements share one global, flat, sequential namespace: `REQ-0001`, `REQ-
 reused and never scoped to a document, feature, or domain. Structure comes from category tags and `parents`
 links, not from the ID.
 
-Each document records the `next-req-id` after its own additions. New authoring starts from the
-`next-req-id` of the most recent document. For what happens when two branches both take the same next ID, see
-[docs/process/concurrent-branches-and-id-collisions.md](../../docs/process/concurrent-branches-and-id-collisions.md).
+Each document records the `next-req-id` after its own additions. At the requirements gate, use the
+counter file if the project has one. Otherwise, use the `next-req-id` from the last document in the
+effective read order above. See [ID allocation](../../docs/agent-instructions/id-allocation.md#allocating).
 
 ## The requirement block
 

@@ -21,7 +21,7 @@ Read `docs/process/requirements-consolidation.md` if you need the rationale.
 
 - `specification/requirements/README.md`, for the template, taxonomy, and status vocabulary.
 - The current **read set**: the most recent document with `type: consolidation` if one exists, otherwise the
-  baseline; plus every amendment created after it, in filename order.
+  baseline. Then read every amendment outside `archive/` in filename order.
 - Optional argument: `$ARGUMENTS` may name a cut-off document ID. Documents after the cut-off are left out of
   this consolidation and remain live.
 

@@ -2,7 +2,7 @@
 
 ## The problem, precisely
 
-Two branches each run the refinement loop. Both read `next-req-id: REQ-0300` in pre-flight. Both author an
+Two branches each run the refinement loop. Both read `next-req-id: REQ-0300` at allocation time. Both author an
 amendment that defines `REQ-0300`, `REQ-0301`, ... in **different files**. Git merges both cleanly, because
 nothing textual overlaps. The corpus now has two unrelated requirements with the same ID, and nothing noticed.
 
@@ -100,8 +100,9 @@ exists. With that script, resolving a collision takes a minute and is not error-
 ### Working rules
 
 - **Allocate late.** Draft requirements with placeholder IDs (`REQ-????`) during the conversation. Assign real
-  numbers in the last step before the Step 1 gate, right after a fresh `git fetch` and a look at `main`'s
-  counter file. Shorter windows mean fewer collisions.
+  numbers just before the Step 1 review. Fetch the default branch and refresh the amendments in open pull
+  requests. Read the counter on the default branch, or use the effective `next-req-id` if the counter is
+  absent. Shorter windows mean fewer collisions.
 - **Merge requirement amendments promptly.** The amendment and feature file can merge before the epic is
   implemented. Requirements are decisions; they do not need to wait for code. This shrinks the window further
   and lets other branches build on the new IDs.
@@ -144,9 +145,9 @@ No identifier scheme prevents two branches from stating the same requirement und
 stating contradictory ones. Two existing steps in the process are where this is caught, and both should be
 treated as the real defence:
 
-1. **The Step 1 gate's conflict check.** The facilitator reviews each new requirement against the loaded corpus
-   for dependencies, supersessions, and conflicts. Make the pre-flight read include **open merge requests'
-   amendment files**, not only `main`, when more than one branch is active.
+1. **The Step 1 gate's conflict check.** The facilitator reviews each new requirement against the full
+   effective corpus and amendment files in open pull requests. Check for dependencies, supersessions,
+   duplicate requirements, and conflicts. Refresh these sources before assigning IDs for review.
 2. **The consolidation report.** Every consolidation lists near-duplicates and contradictions it noticed as
    candidate cleanups for a follow-up amendment. Running consolidation regularly turns duplicate detection into
    a routine rather than an accident.
@@ -157,5 +158,5 @@ treated as the real defence:
 |---|---|
 | Small team, short-lived branches, a few agents | Keep `REQ-NNNN`. Add the counter file, the CI validator, and the renumber script. Allocate late, merge amendments early. |
 | Many long-lived branches or many unattended agents | Switch to document-scoped IDs `REQ-<doc-timestamp>-<ordinal>`. Keep the validator. |
-| Either | Treat semantic duplication as the real risk. Read open MRs in pre-flight; consolidate on a schedule. |
+| Either | Check open amendments for duplicate requirements during Step 1 and refresh them before ID allocation. Consolidate on a schedule. |
 | Millisecond timestamp IDs | Not recommended. Solves the least costly part of the problem at a permanent readability cost. |

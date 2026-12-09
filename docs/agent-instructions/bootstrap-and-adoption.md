@@ -43,9 +43,9 @@ repository's own. Do not copy `docs/examples/`.
 - Write a **Project context** section in `CLAUDE.md` or `AGENTS.md`: stack, architectural style, flag
   convention. The skills read project details from there and hold none themselves.
 - If the directories live somewhere other than `specification/`, correct every path in one pass.
-- Add a short section to `CLAUDE.md` or `AGENTS.md` pointing at the process and stating the rules: never edit
-  an existing requirements document; use the `refine-change` skill before planning a change; record the
-  checks, their results, and the changed paths in each story. Require [Simplified Technical English](../../specification/README.md#simplified-technical-english)
+- Add the [workflow instructions](../process/adopting-in-a-new-repo.md#4-tell-the-agent-about-the-process)
+  to `CLAUDE.md` or `AGENTS.md`. They route product changes to refinement, process maintenance to direct edits,
+  and approved stories to execution. Require [Simplified Technical English](../../specification/README.md#simplified-technical-english)
   in every feature file, decision record, requirements document, epic README, and story file.
 
 ## 4. Extract the baseline
@@ -88,7 +88,7 @@ Skip this if there is no existing code; the first refinement writes the baseline
 
 ## 6. Run one real change through the loop
 
-Pick a small, real change and take it through the `refine-change` skill end to end. Write the
+Pick a small, real product change and take it through the `refine-change` skill end to end. Write the
 conventions it surfaces (flag naming, where tests live, how migrations are numbered) into `specification/epics/README.md`.
 
 ## Mistakes to avoid
