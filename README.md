@@ -20,7 +20,7 @@ Write every feature file, decision record, requirements document, epic README, a
 
 ## The method
 
-Every change answers three questions in writing, in order, and a person approves each answer before the next
+Each proposed product change answers three questions in writing, in order, and a person approves each answer before the next
 is started.
 
 | # | Question | Artifact | Lives in | Human gate |
@@ -100,9 +100,13 @@ them when you open the repository. The project also configures Claude Code to us
 
 | Skill | Run it | What it does |
 |---|---|---|
-| [`refine-change`](.claude/skills/refine-change/SKILL.md) | Describe a change in plain language, or type `/refine-change` | Takes the change through all four steps above, stopping at each gate for your approval |
+| [`refine-change`](.claude/skills/refine-change/SKILL.md) | Describe a product change in plain language, or type `/refine-change` | Takes the change through all four steps above, stopping at each gate for your approval |
 | [`extract-requirements`](.claude/skills/extract-requirements/SKILL.md) | `/extract-requirements` | Once, on a codebase that already exists: writes the baseline requirements from the code |
 | [`consolidate-requirements`](.claude/skills/consolidate-requirements/SKILL.md) | `/consolidate-requirements` | Folds accumulated requirements documents into one, without changing any meaning |
+
+For example, changing how the product sends a notification starts refinement. Fixing a spelling error
+in the story template is a direct edit. To implement an approved `ready` story, follow
+[Executing a story](specification/epics/README.md#executing-a-story).
 
 This repository is at its starting point: the process is in place, the specification is empty, and `src/`
 holds no code. Because there is no code yet, the first change you refine produces the baseline requirements

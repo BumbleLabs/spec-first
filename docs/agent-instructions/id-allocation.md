@@ -12,11 +12,12 @@ corpus now holds two unrelated requirements under one ID.
 
 1. **Draft with placeholders.** Use `REQ-????` during the conversation.
 2. **Allocate late.** Assign real numbers as the last step before the requirements gate, right after
-   `git fetch` and a look at the main branch.
+   `git fetch`. Refresh the effective requirements on the default branch and the amendments in open pull requests.
 3. **Find the next ID:**
    - if `specification/requirements/next-req-id` exists, it is the authority. Take IDs from it and bump it **in the same
      commit** as the amendment;
-   - otherwise use the `next-req-id` in the newest requirements document on the main branch.
+   - otherwise use the `next-req-id` after applying the live amendments to the latest consolidation or
+     baseline. Include any live amendments beyond the consolidation cut-off. Start at `REQ-0001` for the first baseline.
 4. **Record it.** Set `next-req-id` in the new amendment's metadata to the first unused ID.
 5. **Merge the amendment promptly.** It can land before the epic is implemented.
 

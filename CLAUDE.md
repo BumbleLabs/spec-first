@@ -10,9 +10,13 @@ rather than read are skills in `.claude/skills/`:
 
 | Skill | Use it when |
 |---|---|
-| `refine-change` | The user proposes, discusses, or asks to build any change. This is the default path for all work |
-| `extract-requirements` | Code exists and no baseline does. Not the case here today |
+| `refine-change` | The user proposes a change to product behaviour or implementation. This includes features, bug fixes, architecture, and runtime configuration outside `src/`. |
+| `extract-requirements` | Product code exists and the requirements corpus is empty |
 | `consolidate-requirements` | The user asks to compact the requirements corpus |
+
+For maintenance of the specification process alone, edit the relevant file directly and follow its conventions.
+Examples include fixing a template typo and updating a guide, skill, or specification validator.
+If the request also changes the product, apply the approval gates to that part.
 
 Use Simplified Technical English in all replies. Claude Code uses the project's
 [output style](.claude/output-styles/simplified-technical-english.md) by default. Apply the
@@ -52,8 +56,9 @@ Keep this grouping. A new file goes in the folder that matches its purpose; noth
 
 ## Rules for working here
 
-1. **No code without a story.** Anything under `src/` is written by executing a story whose epic a human has
-   moved to `ready`. A request to "just build X" starts the `refine-change` skill; it does not start with code.
+1. **Implement product changes through approved stories.** When the user asks to implement a `ready` story
+   from a human-approved epic, follow the [story execution procedure](specification/epics/README.md#executing-a-story).
+   Use `refine-change` for product work beyond the approved scope.
 2. **Every requirement has one of three sources.** `ratified` by citing a feature file, `ratified` by citing
    an accepted decision record, or `extracted` from existing software and citing neither. Nothing is
    `ratified` on the strength of a conversation alone. There is no `specs/` directory and no other kind of
@@ -101,7 +106,7 @@ not been changed.
 
 | # | Open point | How the digest handles it |
 |---|---|---|
-| 1 | The concurrent-branches guide recommends a `specification/requirements/next-req-id` counter file, placeholder `REQ-????` IDs, and reading open merge requests in pre-flight. The requirements README, the workflow guide, and the templates do not mention them (the `refine-change` skill applies them), and the counter file does not exist here | Counter file is the allocation authority **if it exists**; otherwise the newest document's `next-req-id`. Late allocation is always applied |
+| 1 | The repository has no separate `next-req-id` counter file | Use the effective corpus to allocate IDs at the requirements gate. Follow [ID allocation](docs/agent-instructions/id-allocation.md#allocating). |
 | 2 | The repository has no agreed file format for recording permitted ID gaps | Review gaps by hand until the team defines the format |
 | 3 | The features README says a feature file is created when implementation begins; the workflow creates it in Step 0, before requirements are drafted | Treated as the same moment: starting a refinement is the start of the work, and the file is created `in-progress` |
 | 4 | Index checks and a renumber script are still open | Run the [specification validator](specification/requirements/README.md#validate-the-specification). Review the remaining checks in `docs/agent-instructions/id-allocation.md` |

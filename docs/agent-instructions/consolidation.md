@@ -1,6 +1,6 @@
 # Consolidation
 
-Compacting the append-only corpus into one document so the pre-flight read stays short. Digest of
+Compacting the append-only corpus into one document so authors can read the current requirements. Digest of
 `docs/process/requirements-consolidation.md`. The executable procedure is the `consolidate-requirements` skill
 (`.claude/skills/consolidate-requirements/SKILL.md`); run that rather than improvising.
 
@@ -32,8 +32,8 @@ handled afterwards by an ordinary amendment, never during consolidation.
 
 ## Procedure
 
-1. **Build the effective state.** Parse the read set (latest consolidation or baseline, plus later
-   amendments, in filename order). For each ID the last block wins. Record its source document.
+1. **Build the effective state.** Read the latest consolidation or baseline. Apply each live amendment in
+   filename order through the chosen cut-off. For each ID the last block wins. Record its source document.
 2. **Stop on corpus defects**, writing nothing: an ID emitted twice in one document; a non-increasing
    `revision`; `retired` without `retired-by`; a dangling `parents` or `retired-by`; an unexplained ID gap; a
    `next-req-id` lower than an ID the document contains. These are fixed by an amendment first.
@@ -69,7 +69,7 @@ Apply none of them.
 
 ## Afterwards
 
-- Current state is read from the latest consolidation plus later amendments.
+- To read the current state, start with the latest consolidation and apply every live amendment in filename order.
 - To audit one requirement's history, follow its `source` row into the archive and the manifest, or run
   `git log -S 'REQ-0121' -- specification/requirements/`.
 - The next consolidation starts from this one. Consolidations chain through their manifests.

@@ -15,8 +15,8 @@
 
 This document gives the latest state of each requirement from the documents in `supersedes`. The
 [`specification/requirements/archive/`](archive/) directory contains those documents. Each requirement keeps
-its original meaning. To find the current state of a requirement, start with this document. Apply amendments
-with a later timestamp in filename order.
+its original meaning. To find the current state, start with the latest consolidation. Apply every amendment
+outside `archive/` in filename order.
 
 See [`specification/requirements/README.md`](README.md) for the amendment model, template format, and category taxonomy.
 

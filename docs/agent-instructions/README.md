@@ -8,13 +8,18 @@ guide: what to do and in what order. The guides hold the rationale. A person new
 
 | You are about to | Read | Guide behind it |
 |---|---|---|
-| Discuss, scope, or plan any change | The [`refine-change`](../../.claude/skills/refine-change/SKILL.md) skill | `docs/process/end-to-end-workflow.md` Part 2 |
+| Discuss, scope, or plan a product change, including a bug fix or a change to architecture or runtime configuration | The [`refine-change`](../../.claude/skills/refine-change/SKILL.md) skill | `docs/process/end-to-end-workflow.md` Part 2 |
 | Create or update a feature file | [features.md](features.md) | `specification/features/README.md` |
 | Record or supersede a technical decision | [decisions.md](decisions.md) | `specification/decisions/README.md` |
 | Write, revise, or retire a requirement | [requirements.md](requirements.md) and [id-allocation.md](id-allocation.md) | `specification/requirements/README.md`, `docs/process/concurrent-branches-and-id-collisions.md` |
-| Plan an epic, write a story, or implement one | [epics-and-stories.md](epics-and-stories.md) | `specification/epics/README.md` |
+| Plan an epic or write a story after requirements approval | [epics-and-stories.md](epics-and-stories.md) | `specification/epics/README.md` |
+| Implement a `ready` story in its human-approved epic | [Execute a story](epics-and-stories.md#execute-a-story) | `specification/epics/README.md` |
 | Compact the requirements corpus | [consolidation.md](consolidation.md) | `docs/process/requirements-consolidation.md`; run the [`consolidate-requirements`](../../.claude/skills/consolidate-requirements/SKILL.md) skill |
 | Extract a baseline or set the process up in a repository | [bootstrap-and-adoption.md](bootstrap-and-adoption.md) | `docs/process/adopting-in-a-new-repo.md`, `docs/process/end-to-end-workflow.md` Part 1; run the [`extract-requirements`](../../.claude/skills/extract-requirements/SKILL.md) skill |
+
+For maintenance of the specification process alone, edit the relevant guide, template, skill, or validator
+directly. Follow the conventions for that file. If the request also changes product behaviour or implementation,
+use the refinement gates for the product change, including work outside `src/`.
 
 ## Rules that always apply
 

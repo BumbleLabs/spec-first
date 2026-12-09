@@ -5,7 +5,7 @@
 The requirements corpus is append-only. That property is what makes it auditable and safe to author
 concurrently, but it has a cost: every change adds a document, and the set of documents a reader must apply to
 know the current state only ever grows. A requirement revised four times exists as five blocks in five files.
-For an AI agent doing the pre-flight read, this is context spent on history rather than on the current state.
+An agent drafting a requirement must read those revisions to find the current state.
 
 Consolidation is the periodic compaction step that keeps the corpus readable **without giving up the
 append-only model**.
@@ -17,7 +17,7 @@ is itself just another dated document in the sequence, with `type: consolidation
 for anyone wanting the current state is:
 
 ```
-latest consolidation  +  amendments created after it, in filename order
+latest consolidation  +  all live amendments, in filename order
 ```
 
 The folded documents move to `specification/requirements/archive/`. They are not edited and not deleted; git history and the
@@ -82,7 +82,7 @@ Choose a trigger and record it in the decisions log. Reasonable options:
 - **Size-based:** when the read set exceeds a token or line budget that fits comfortably in an agent's
   context alongside the actual work.
 - **Cadence-based:** at each release or at the start of each quarter.
-- **On demand:** when a pre-flight read starts to feel slow.
+- **On demand:** when reading the current requirements takes too long.
 
 Consolidate on the main branch only, from a clean working tree, with no requirement-bearing branches about to
 merge. A consolidation touches many files (archive moves, link updates), so merging an amendment branch across
@@ -105,8 +105,9 @@ The full procedure is the skill itself, run as `/consolidate-requirements`:
 
 ## Reading rules after consolidation
 
-- **Pre-flight** (in the `refine-change` skill): start from the latest consolidation, then apply later
-  amendments. The skill already says this.
+- **During requirements refinement**, start with the latest consolidation. Apply every amendment outside
+  `archive/` in filename order. An amendment after the consolidation cut-off can have an earlier timestamp
+  than the consolidation document.
 - **Auditing a requirement's history:** follow its `source` row into the archive, then the earlier documents
   listed in the manifest. Or run `git log -S 'REQ-0121'` across `specification/requirements/`.
 - **Consolidating again:** the latest consolidation is the first document in the next read set. Consolidations

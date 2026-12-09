@@ -1,6 +1,6 @@
 ---
 name: extract-requirements
-description: Extract a baseline requirements document from an existing codebase that has no requirements corpus yet. Use once per repository, when the user asks to bootstrap, extract, or reverse-engineer requirements from code that already exists. Not for new changes; those use refine-change.
+description: Extract the baseline requirements from existing product code when the requirements corpus is empty. Use when the user asks to bootstrap or document the behaviour the software already implements.
 ---
 
 # Extract baseline requirements
@@ -16,8 +16,8 @@ The rationale is in `docs/process/end-to-end-workflow.md` Part 1.
 
 ## When not to run this
 
-- **A baseline already exists.** Changes are amendments; use `refine-change`.
-- **There is no code.** The first `refine-change` conversation writes the baseline.
+- **The corpus already exists.** Use `refine-change` for a proposed product change.
+- **There is no product code.** The first product refinement writes the baseline.
 
 ## 1. Establish the inputs
 

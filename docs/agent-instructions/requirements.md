@@ -6,7 +6,7 @@ A requirement states **what** the system does, normatively. Digest of `specifica
 
 ## Reading the current state
 
-Latest consolidation (or the baseline if there is none), then each later amendment in filename order. For any
+Latest consolidation (or the baseline if there is none), then each live amendment in filename order. For any
 ID the last block wins. Documents in `specification/requirements/archive/` are history, not part of the read set.
 
 ## What may be a requirement
