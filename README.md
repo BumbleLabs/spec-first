@@ -111,6 +111,9 @@ document, starting at `REQ-0001`.
 Using a different agent? Each `SKILL.md` is plain Markdown. Give the agent the file as its instructions,
 together with [`CLAUDE.md`](CLAUDE.md).
 
+Run `python3 scripts/validate_spec.py` from the repository root to check the requirements.
+To check a branch for changes to published documents, see [Validate the specification](specification/requirements/README.md#validate-the-specification).
+
 ## All documentation
 
 **Learn the method**

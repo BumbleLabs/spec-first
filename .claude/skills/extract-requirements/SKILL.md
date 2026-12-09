@@ -121,6 +121,8 @@ Where a statement is not directly evidenced, add a callout immediately after the
 
 ## 4. Verify
 
+Run the [specification validator](../../../specification/requirements/README.md#validate-the-specification) on the draft baseline.
+
 - [ ] Every requirement uses the block template exactly
 - [ ] Every requirement has at least one type tag and at least one domain tag (or `infrastructure`)
 - [ ] IDs start at `REQ-0001`, are sequential with no gaps, and none is reused

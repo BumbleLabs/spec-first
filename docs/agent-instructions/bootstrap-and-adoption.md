@@ -82,8 +82,7 @@ Skip this if there is no existing code; the first refinement writes the baseline
 
 ## 5. Add guardrails
 
-- A **validator** in CI or pre-commit (checks listed in [id-allocation.md](id-allocation.md)).
-- A **link checker** for `references` paths.
+- Copy the validator, its tests, and its CI workflow. Follow the [adoption guide](../process/adopting-in-a-new-repo.md#6-add-guardrails).
 - An **index check**: every feature file and decision record has an index row and every row has a file.
 - The `specification/requirements/next-req-id` counter file, if the flat ID scheme is used.
 

@@ -271,6 +271,33 @@ Not yet decided, to be settled before the first epic and recorded here: feature 
 convention, consolidation trigger, and who may move an epic from `draft` to `ready`
 (see [adopting the process](../../docs/process/adopting-in-a-new-repo.md)).
 
+## Validate the specification
+
+Run the [validator](../../scripts/validate_spec.py) from the repository root with Python 3.9 or later.
+
+```sh
+python3 scripts/validate_spec.py
+```
+
+The validator checks dated requirements documents against the feature and decision records in
+`specification/`. It also checks requirement revisions, ID references, and local file links in the
+current requirements. For a consolidation, it checks the copied blocks and retired IDs against the
+source documents. The templates and the fictional Tideline example are outside the corpus. An empty
+corpus is valid.
+
+Before you request review, compare the branch with its common ancestor on `main`.
+
+```sh
+git fetch origin main
+python3 scripts/validate_spec.py --base "$(git merge-base HEAD origin/main)"
+```
+
+With `--base`, the validator checks both staged changes and the working tree. A published document
+must keep its contents, including the newest published document. During
+consolidation, move the original file to `archive/` with the same name and contents. To revise a
+published requirement, add an amendment. The [GitHub Actions workflow](../../.github/workflows/validate-specification.yml)
+runs the tests and the validator on each pull request and on pushes to `main`.
+
 ## Machine readability
 
 Because every block starts with `#### REQ-NNNN` and uses the same two-column table, a small parser can turn
