@@ -1,6 +1,6 @@
 ---
 name: refine-change
-description: Refine a proposed product change, including a bug fix or a change to product behaviour, implementation, architecture, or runtime configuration. Use it even when the proposal changes only a specification file. For process maintenance or execution of a ready story in a human-approved epic, follow the applicable guide directly.
+description: Refine a proposed product change, including a bug fix or a change to product behaviour, implementation, architecture, or runtime configuration. Use it to refine or review a draft story, or when the proposal changes only a specification file. For process maintenance or execution of a ready story in a human-approved epic, follow the applicable guide directly.
 ---
 
 # Refine a change
@@ -19,6 +19,9 @@ The rationale for each step is in `docs/process/end-to-end-workflow.md`. This fi
 
 - **Approved story.** If a human has approved the epic and the requested work fits its `ready` story,
   go directly to [Step 3](#step-3-implementation). Take any new product scope through Step 0.
+- **Draft story.** For a story with approved requirements, revise the existing draft in
+  [Step 2](#step-2-implementation-planning). If the user asks to evaluate it, start at
+  [adversarial story review](#adversarial-story-review). Apply the earlier gates to new product scope.
 - **Product change.** Start at Step 0 for a new capability, a fix, or a change to product architecture,
   runtime behaviour, or implementation. This includes a runtime default set in configuration and an architecture
   change proposed in a decision record. If a request also includes process maintenance, apply all three
@@ -191,12 +194,31 @@ After the human approves the requirements, read `specification/epics/README.md` 
    - the removal criteria: the observable condition under which the flag can be deleted.
 2. **Create the epic folder** `specification/epics/YYYY.MM.DD-<epic-name>/` with a README from
    `epic-readme-template.md`, `lifecycle: draft`, linking its parent requirements, features, and decisions.
-3. **Decompose into stories** of 0–3 points from `story-template.md`, each independently mergeable. Write
-   Acceptance Criteria first, then Implementation Notes concrete enough for an agent with no memory of this
-   conversation: file paths, signatures, order of edits, patterns to copy. Leave Verification and Files
-   Modified empty until implementation.
-4. **Present** the epic README and the story list with point estimates. Ask the user to review and move the
-   epic from `draft` to `ready`.
+3. **Draft each story as the technical lead.** Use the repository's primary model for each draft and
+   revision. Use `story-template.md` for each independently mergeable story of 0–3 points.
+   Write Acceptance Criteria first, then Implementation Notes that identify the files and patterns an implementer needs.
+   Leave Verification and Files Modified empty until implementation.
+4. **Run [adversarial story review](#adversarial-story-review)** on each draft. Once every story passes,
+   present the epic, story links, point estimates, and verdicts. Ask a human to review the plan.
+   Only a human can move the epic and stories to `ready`.
+
+### Adversarial story review
+
+1. Run the technical lead session on the repository's primary model. From that session, start a fresh
+   [`junior-story-reviewer`](../../agents/junior-story-reviewer.md) for one draft.
+   Give it the story path and the parent epic path. It may follow their references. Keep the planning
+   conversation and earlier reviews out of the handoff so it sees what a new implementer would see.
+2. Use a different model for the junior engineer. The reviewer defaults to Sonnet. Check which models
+   actually ran using session metadata. In Claude Code, use `/status` for the lead and `/tasks` for
+   the reviewer. If the models match, select another available reviewer model and rerun the review.
+   If you cannot verify that a different model ran, report the blocker and keep the story in `draft`.
+3. On **REVISE**, the technical lead answers each blocking question in the story or its references. Use
+   the approved requirements and decisions. If they leave a product or architecture choice open, ask the
+   human who owns it and take any change through the applicable approval gate. Start a fresh review of the
+   revised draft. Repeat until the reviewer returns **PASS** or a blocking question needs a human answer.
+4. On **PASS**, report the verdict and the two models to the human reviewer. Keep the story in `draft`
+   until the human approves it. If an edit to the story or its references changes what the implementer
+   must build or verify, review the revised draft again before approval.
 
 ## Step 3: implementation
 

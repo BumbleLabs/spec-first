@@ -27,7 +27,7 @@ is started.
 |---|---|---|---|---|
 | 1 | **Why** is this wanted? | A *feature file* for business value (`FEAT-XXXX`), or an *architecture decision record* for a technical choice (`ADR-NNNN`) | [`specification/features/`](specification/features/README.md), [`specification/decisions/`](specification/decisions/README.md) | Feature confirmed, or decision accepted |
 | 2 | **What** must the system do? | Numbered, testable *requirements* (`REQ-NNNN`) that cite the feature or decision | [`specification/requirements/`](specification/requirements/README.md) | Requirement set approved |
-| 3 | **How** will it be built? | An *epic* broken into small, independently mergeable *stories* | [`specification/epics/`](specification/epics/README.md) | Epic moved from `draft` to `ready` |
+| 3 | **How** will it be built? | An *epic* broken into small, independently mergeable *stories* | [`specification/epics/`](specification/epics/README.md) | After each story passes an independent ambiguity review, a person approves the epic and stories |
 | 4 | Build it | One story per commit. Each story records changed paths, checks, and results | [`src/`](src/README.md) | Code review and merge |
 
 ```
@@ -112,8 +112,8 @@ This repository is at its starting point: the process is in place, the specifica
 holds no code. Because there is no code yet, the first change you refine produces the baseline requirements
 document, starting at `REQ-0001`.
 
-Using a different agent? Each `SKILL.md` is plain Markdown. Give the agent the file as its instructions,
-together with [`CLAUDE.md`](CLAUDE.md).
+Using a different agent? Give the primary model the skill and [`CLAUDE.md`](CLAUDE.md). For story review,
+start a fresh session on a different model with the [junior engineer instructions](.claude/agents/junior-story-reviewer.md).
 
 Run `python3 scripts/validate_spec.py` from the repository root to check the requirements.
 To check a branch for changes to published documents, see [Validate the specification](specification/requirements/README.md#validate-the-specification).
@@ -170,6 +170,7 @@ docs/                   How to work in this repository
   agent-instructions/   ← Task-by-task rules for AI agents
   examples/tideline/    ← A worked example for a fictional store
 .claude/skills/         The procedures an agent runs: refine-change, extract-requirements, consolidate-requirements
+.claude/agents/         The junior engineer who reviews draft stories
 CLAUDE.md               Entry point for AI agents
 ```
 

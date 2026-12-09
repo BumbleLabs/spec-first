@@ -38,6 +38,7 @@ All five artifact types use the same [Simplified Technical English rules](../spe
 | Document | What it is |
 |---|---|
 | [`.claude/skills/`](../.claude/skills/README.md) | The three executable procedures: `refine-change`, `extract-requirements`, `consolidate-requirements` |
+| [Junior engineer reviewer](../.claude/agents/junior-story-reviewer.md) | Reviews a draft story for ambiguity before a human approves it |
 | [agent-instructions/](agent-instructions/README.md) | Short, imperative rules for each task, condensed from the guides. The guides are authoritative; these are derived from them |
 | [`CLAUDE.md`](../CLAUDE.md) | The agent's entry point: the rules for this repository and its project context |
 

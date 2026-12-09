@@ -15,7 +15,7 @@ Ask, do not assume. Record each answer in the decisions log in `specification/re
 | Requirement statement format | RFC 2119 keywords |
 | Feature flag platform and naming | Whatever the codebase already uses; define one before the first epic |
 | Consolidation trigger | Every N amendments, or each release |
-| Who may move an epic `draft` → `ready` | Any reviewer other than the author |
+| Who may move an epic and its stories from `draft` to `ready` | A human reviewer other than the author |
 
 ## 2. Create the directories
 
@@ -36,9 +36,13 @@ repository's own. Do not copy `docs/examples/`.
 ## 3. Install skills and instructions
 
 - Copy `.claude/skills/` (`refine-change`, `extract-requirements`, `consolidate-requirements`). For a tool other than Claude Code, put each `SKILL.md` where the tool loads prompts from and adjust the frontmatter.
+- Copy the [junior engineer reviewer](../../.claude/agents/junior-story-reviewer.md) to the same path.
+  Set the project's primary model for the technical lead. Choose a different model for the reviewer.
+  With another tool, give the reviewer instructions to a fresh session on that second model.
 - For Claude Code, copy the [output style](../../.claude/output-styles/simplified-technical-english.md)
   to the same path in the new repository. Set `"outputStyle": "Simplified Technical English"` in
-  `.claude/settings.json`. If the file does not exist, copy the [project settings](../../.claude/settings.json).
+  `.claude/settings.json`. If you copy the [project settings](../../.claude/settings.json), set `model` to
+  the adopting repository's primary model.
 - Copy `docs/process/` and `docs/agent-instructions/`; skills and READMEs link to them.
 - Write a **Project context** section in `CLAUDE.md` or `AGENTS.md`: stack, architectural style, flag
   convention. The skills read project details from there and hold none themselves.

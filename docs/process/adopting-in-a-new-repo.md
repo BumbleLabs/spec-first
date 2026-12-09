@@ -15,7 +15,7 @@ Record each answer in `specification/requirements/README.md` under a Decisions L
 | Requirement statement format | RFC 2119 keywords | EARS syntax, if the team prefers templated sentences |
 | Feature flag platform and naming convention | Whatever the codebase already uses | Define one before the first epic if none exists |
 | Consolidation trigger | Every N amendments or each release | Size-based, or on demand |
-| Who may move an epic from `draft` to `ready` | Any reviewer other than the author | A named owner per domain |
+| Who may move an epic and its stories from `draft` to `ready` | A human reviewer other than the author | A named owner per domain |
 
 If you choose a different location, every path in the READMEs, skills, and agent instructions
 changes with it. Do that as one search-and-replace before anything else.
@@ -47,14 +47,19 @@ specification/
 Do not copy `docs/examples/`; it is the fictional Tideline illustration. Each README cross-references the
 others so a reader landing anywhere finds the whole picture.
 
-## 3. Install the skills and the Claude output style
+## 3. Install the skills, story reviewer, and Claude output style
 
 - Copy `.claude/skills/`. It holds the three procedures: `refine-change`, `extract-requirements`, and
   `consolidate-requirements`. Claude Code loads them from there. Each `SKILL.md` is plain Markdown, so for
   another tool, put the files wherever it loads prompts or commands from and adjust the frontmatter.
+- Copy [`.claude/agents/junior-story-reviewer.md`](../../.claude/agents/junior-story-reviewer.md) to the same
+  path. The technical lead uses your repository's primary model. The reviewer uses Sonnet by default.
+  If your primary model is also Sonnet, set the reviewer's `model` field to a different available model.
+  With another tool, give these reviewer instructions to a fresh, read-only session on the second model.
 - For Claude Code, copy the [output style](../../.claude/output-styles/simplified-technical-english.md) to
   the same path in the new repository. Set `"outputStyle": "Simplified Technical English"` in the project's
-  `.claude/settings.json`. If the file does not exist, copy the [project settings](../../.claude/settings.json).
+  `.claude/settings.json`. If you copy the [project settings](../../.claude/settings.json), set `model` to
+  your repository's primary model.
 - Copy `docs/process/`, which the skills and READMEs link to for rationale, and `docs/agent-instructions/`.
 - The skills hold no project details. Write the stack, architectural style, and flag convention into a
   **Project context** section of the agent instructions file (next step); the skills read it from there.

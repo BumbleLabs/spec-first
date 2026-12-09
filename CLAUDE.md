@@ -50,6 +50,7 @@ one, replace the entry, and record it where the last column says.
 | `docs/agent-instructions/` | Operational digest of the guides, one file per task |
 | `docs/examples/tideline/` | Worked example for a fictional store, mirroring the `specification/` layout |
 | `.claude/skills/` | The executable procedures: `refine-change`, `extract-requirements`, `consolidate-requirements` |
+| [`.claude/agents/junior-story-reviewer.md`](.claude/agents/junior-story-reviewer.md) | A junior engineer on a different model reviews each draft story written by the primary model as technical lead. |
 
 Keep this grouping. A new file goes in the folder that matches its purpose; nothing but `README.md`,
 `CLAUDE.md`, and tool configuration sits at the root.
