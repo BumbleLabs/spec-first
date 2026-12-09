@@ -7,9 +7,9 @@ New to the repository? Start with [`../docs/getting-started.md`](../docs/getting
 ## How code arrives
 
 Code is added only by executing a story from an epic that a human has moved to `ready`
-(see [`../specification/epics/README.md`](../specification/epics/README.md#executing-a-story)). Each story
-lists the files it created or changed under **Files Modified**, and is committed together with them. That
-list is the trace from a requirement to the code that satisfies it.
+(see [Executing a story](../specification/epics/README.md#executing-a-story)). Commit the story file with
+the implementation. **Files Modified** lists the other paths in that commit. **Verification** records how
+the author checked the acceptance criteria and what happened.
 
 ## Layout
 

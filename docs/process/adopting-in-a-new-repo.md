@@ -69,8 +69,8 @@ Business value lives in `specification/features/` (FEAT-XXXX), technical decisio
 `specification/decisions/` (ADR-NNNN), normative requirements in `specification/requirements/` (REQ-NNNN,
 append-only baseline + amendments), and implementation plans in `specification/epics/`. A requirement is
 `ratified` only if it cites a feature or an accepted decision; otherwise it is `extracted`. Before planning any change, use the `refine-change` skill
-and follow its steps. Never edit an existing requirements document; write a new amendment. Record Files
-Modified in each story after implementing it. Task-by-task rules are in `docs/agent-instructions/`.
+and follow its steps. Never edit an existing requirements document; write a new amendment. In each story,
+record the checks, their results, and the changed paths. Task-by-task rules are in `docs/agent-instructions/`.
 
 Use Simplified Technical English in every feature file, decision record, requirements document, epic README,
 and story file. Follow the writing rules in `specification/README.md`.

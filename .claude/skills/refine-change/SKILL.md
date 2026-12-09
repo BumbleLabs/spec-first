@@ -180,19 +180,22 @@ metadata, and lifecycle.
    `epic-readme-template.md`, `lifecycle: draft`, linking its parent requirements, features, and decisions.
 3. **Decompose into stories** of 0–3 points from `story-template.md`, each independently mergeable. Write
    Acceptance Criteria first, then Implementation Notes concrete enough for an agent with no memory of this
-   conversation: file paths, signatures, order of edits, patterns to copy.
+   conversation: file paths, signatures, order of edits, patterns to copy. Leave Verification and Files
+   Modified empty until implementation.
 4. **Present** the epic README and the story list with point estimates. Ask the user to review and move the
    epic from `draft` to `ready`.
 
 ## Step 3: implementation
 
-Once the epic is `ready`: one story at a time, one story per commit. Fill the story's Files Modified from
-`git diff --name-only` and commit the story file's lifecycle change with the code. Details are in
-`docs/agent-instructions/epics-and-stories.md`.
+Implement one `ready` story at a time after a human approves the epic. Follow the
+[story execution procedure](../../../specification/epics/README.md#executing-a-story). Record the checks
+and observed results for each acceptance criterion. Check **Files Modified** against the story commit.
+Commit the verified story record with the implementation. Report the story as `in-progress` until the
+reviewed change merges into the default branch.
 
 ## Step 4: close the loop
 
-- Set the epic to `lifecycle: completed`.
+- Set the epic to `lifecycle: completed` after the last story completes on the default branch.
 - Set the feature to `active` in both its file and its index row.
 - If implementation showed a requirement's text to be wrong, write a **new amendment** revising it.
 - If it showed a decision to be wrong, write a superseding decision record, then the amendment.
