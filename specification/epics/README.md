@@ -75,9 +75,11 @@ specification/epics/
 - **Implementation Notes.** Context, patterns to follow, constraints, design decisions, and anything an
   implementer with no memory of the planning conversation needs. This section is written for an AI agent with
   a limited context window: be concrete about file locations, signatures, and the order of edits.
-- **Files Modified.** Blank during drafting. After implementation, list every file created or changed, with
-  `(new)` or `(modified)`. Generate it from `git diff --name-only`. This is the audit trail that connects
-  requirements to code.
+- **Verification.** For each acceptance criterion, record the exact command or manual steps you used.
+  Record the result you observed. If one check covers several criteria, name them together.
+- **Files Modified.** List every path in the story commit except the story file itself. Include source files,
+  tests, documentation, and configuration. Mark each path as new, modified, deleted, or renamed. For a
+  rename, give both the old and new paths. Use paths from the repository root.
 
 ## Sizing stories
 
@@ -117,15 +119,16 @@ Record all three in the epic README. Flag removal is itself a story, usually the
 |---|---|
 | `draft` | Being refined and planned. Not ready for implementation. |
 | `ready` | A human has reviewed, verified, and approved it. Ready for implementation. |
-| `in-progress` | Implementation has begun. |
-| `completed` | All acceptance criteria met, tests pass, code merged. |
+| `in-progress` | Work has started. A story stays in progress through review. |
+| `completed` | All acceptance criteria and required checks passed. The change reached the default branch. |
 | `abandoned` | Work was stopped by decision. Retained for audit, with a brief note explaining why. |
 
 Transitions:
 
 - **draft → ready**: a human reviews for clarity, feasibility, and alignment with the parent requirements.
 - **ready → in-progress**: a developer or agent begins work and updates the lifecycle field.
-- **in-progress → completed**: acceptance criteria met, tests pass, merged, Files Modified populated.
+- **in-progress → completed** takes effect when the verified story commit lands on the default branch.
+  The `completed` value in the commit under review proposes this change.
 - **any → abandoned**: add a one-line comment explaining the decision.
 
 ## Workflow
@@ -141,16 +144,25 @@ Transitions:
 
 1. Create `NN<letter>-story-name.md` from [`specification/epics/story-template.md`](story-template.md) with `lifecycle: draft`.
 2. Write acceptance criteria first, then implementation notes and references.
-3. Leave Files Modified empty.
+3. Leave Verification and Files Modified empty until you have results to record.
 
 ### Executing a story
 
-1. Set `lifecycle: in-progress`.
-2. Implement, run lint and tests.
-3. Tick the acceptance criteria boxes as they are met.
-4. Populate Files Modified from `git diff --name-only`.
-5. Set `lifecycle: completed` and commit the story file with the code it describes, so the planning artifact
-   and the change are reviewed together.
+1. Confirm that a human approved the parent epic and moved the story to `ready`. Set the story to
+   `in-progress` and implement it.
+2. Check the acceptance criteria. Run the required tests and lint checks. Record the commands or manual
+   steps and their observed results in Verification. Tick each criterion when the evidence supports it.
+   Keep the story `in-progress` if a required check fails or has no result.
+3. Run `git status --short` to see changed and untracked files. Stage only the changes for this story.
+   Run `git diff --cached --name-status --find-renames`. Check that every staged path belongs to the story.
+   Use the staged paths to fill in Files Modified.
+4. When all criteria and required checks pass, set `lifecycle: completed` in the story file. Stage the
+   updated story file and commit it with the implementation in one story commit.
+5. Compare Files Modified with `git show --format= --name-status --find-renames <story-commit>`.
+   If unrelated local edits could affect a check, repeat it on a clean checkout of the story commit.
+   If review changes the implementation, rerun the affected checks and update the evidence and file list.
+   Compare the list with the revised commit. The story stays `in-progress` until the reviewed change
+   lands on the default branch.
 
 ## Best practices
 

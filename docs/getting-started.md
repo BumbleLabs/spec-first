@@ -68,15 +68,15 @@ for an agent that has not seen this conversation.
 
 ### 5. Build
 
-The agent implements one story at a time, in [`../src/`](../src/README.md), one commit per story. Each
-commit includes the story file, updated with the list of files that changed. That list is the link from the
-requirement to the code.
+The agent implements one story at a time in [`../src/`](../src/README.md). The story commit includes the
+code and the story file. The file lists the changed paths and records the checks and their results. During
+review, use that evidence to check the work against the acceptance criteria.
 
 ### 6. Close
 
-When the last story is done, the epic is marked `completed` and the feature `active`. If building it showed
-that a requirement or a decision was wrong, that is corrected by a new requirements file or a new decision
-record, not by editing the old one.
+When the last required story merges into the default branch, mark the epic `completed` and the feature
+`active`. If implementation revealed an error in a requirement or decision, write a new amendment or a
+superseding decision record.
 
 ## What you end up with
 

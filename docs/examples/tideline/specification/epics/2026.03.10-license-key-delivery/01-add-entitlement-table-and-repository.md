@@ -42,6 +42,18 @@ should call `createIfAbsent` twice with the same `order_line_id` and assert a si
 
 **Nothing is wired.** This story is a pure addition and is safe to merge independently with both flags off.
 
+## Verification
+
+These sample results illustrate a completed story in the fictional Tideline repository.
+
+| Acceptance criterion | Check to repeat | Sample result |
+|---|---|---|
+| Migration and domain model | Apply `V058__create_entitlements.sql` to a fresh test database. Inspect the table and open `src/digital-delivery/Entitlement.ts`. | The table had all six listed columns. It allowed a null `license_key_id` and required a unique `order_line_id`. The file defined the `Entitlement` model. |
+| Create and duplicate create (REQ-0122) | Run the create and duplicate-create cases in `EntitlementRepository.test.ts` against the test database. | Both calls with the same order line ID returned the same entitlement. The table contained one row for that order line. |
+| Find by customer | Run the find-by-customer case in the same integration test. Use two entitlements with different creation times for one customer. | The query returned the newer entitlement first. |
+| Production callers and flags | Search `src/` for `EntitlementRepository`. Inspect the production defaults of the two flags in the epic. | The search found only the repository definition. Both flags defaulted to off. |
+| Full test suite and lint | Open the CI run for the story commit. Run its full test and lint jobs again. | The test suite reported zero failures. The linter reported zero errors. |
+
 ## Files Modified
 
 - `db/migrations/V058__create_entitlements.sql` (new)

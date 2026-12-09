@@ -142,13 +142,15 @@ Nothing in Step 2 begins until the user says yes.
 
 ### Step 3: Implementation
 
-Each story is executed in turn (see [specification/epics/README.md](../../specification/epics/README.md#executing-a-story)).
-A useful working rule: one story per commit, with the story file's lifecycle change and Files Modified in the
-same commit as the code.
+Implement one ready story per commit. Include the story file with the implementation. In **Verification**,
+record how you checked the acceptance criteria and what you observed. In **Files Modified**, list the
+other paths in the commit. Reviewers can repeat the checks and compare the list with the commit.
+The proposed `completed` state takes effect when the story merges into the default branch.
+See [Executing a story](../../specification/epics/README.md#executing-a-story).
 
 ### Step 4: Close the loop
 
-When the epic completes:
+After the last required story merges, close the epic and update its records.
 
 - Set the epic's `lifecycle: completed`.
 - Update the feature file's status (`in-progress` → `active`) and index row.

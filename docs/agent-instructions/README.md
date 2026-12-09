@@ -36,8 +36,10 @@ guide: what to do and in what order. The guides hold the rationale. A person new
    statement it qualifies. Do not resolve or delete someone else's assumption without a decision.
 7. **Accepted decisions are immutable.** To change one, write a superseding record, then amend the
    requirements that cited the old one.
-8. **Close the audit trail.** A story is not complete until Files Modified is filled from `git diff
-   --name-only` and committed with the code.
+8. **Verify each story.** Record the checks and observed results for its acceptance criteria. Check Files
+   Modified against the implementation commit. Report the story as `in-progress` until all required checks
+   pass and the implementation merges into the default branch. Follow the
+   [story execution procedure](../../specification/epics/README.md#executing-a-story).
 9. **Use [Simplified Technical English](../../specification/README.md#simplified-technical-english).**
    Write the prose in every feature file, decision record, requirements document, epic README, and story file in this style.
 

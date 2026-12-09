@@ -12,6 +12,8 @@
 
 ---
 
+<!-- A proposed completed status takes effect when the story merges into the default branch. -->
+
 ## Acceptance Criteria
 
 <!-- Write all story prose in Simplified Technical English. Give each criterion one result that a reviewer can check. -->
@@ -28,8 +30,18 @@ Written for an implementer with no memory of the planning conversation and a lim
 Name the files, the signatures, the order of edits, and the patterns to copy from existing code.
 -->
 
+## Verification
+
+<!--
+Leave this section empty during planning. For each acceptance criterion, record the command or steps a reviewer
+can repeat and the result you observed. Include the applicable test and lint checks. If a check failed or you
+could not run it, record the reason and leave its criterion open.
+-->
+
 ## Files Modified
 
-<!-- Populate after implementation from `git diff --name-only` -->
-- `path/to/file.ext` (new)
-- `path/to/another/file.ext` (modified)
+<!--
+Stage only the changes for this story. Run `git diff --cached --name-status --find-renames`.
+List each path except this story record. Use (new), (modified), or (deleted). For a rename, list
+`old/path` → `new/path` (renamed). Check the list against the final story commit.
+-->

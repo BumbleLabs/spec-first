@@ -28,7 +28,7 @@ is started.
 | 1 | **Why** is this wanted? | A *feature file* for business value (`FEAT-XXXX`), or an *architecture decision record* for a technical choice (`ADR-NNNN`) | [`specification/features/`](specification/features/README.md), [`specification/decisions/`](specification/decisions/README.md) | Feature confirmed, or decision accepted |
 | 2 | **What** must the system do? | Numbered, testable *requirements* (`REQ-NNNN`) that cite the feature or decision | [`specification/requirements/`](specification/requirements/README.md) | Requirement set approved |
 | 3 | **How** will it be built? | An *epic* broken into small, independently mergeable *stories* | [`specification/epics/`](specification/epics/README.md) | Epic moved from `draft` to `ready` |
-| 4 | Build it | Code, one story per commit; each story records the files it changed | [`src/`](src/README.md) | Ordinary code review |
+| 4 | Build it | One story per commit. Each story records changed paths, checks, and results | [`src/`](src/README.md) | Code review and merge |
 
 ```
    business discussion                      technical discussion

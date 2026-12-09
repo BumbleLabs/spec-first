@@ -66,10 +66,11 @@ Write the sections in this order:
 
 1. **Acceptance Criteria.** A checklist specific enough that the implementer knows when to stop and a
    reviewer can verify it. Cite the REQ ID a criterion satisfies. Include "all existing tests pass" and "lint
-   passes".
+   passes" when they apply.
 2. **Implementation Notes.** Written for a reader with no memory of the planning conversation and a limited
    context window: file paths, signatures, order of edits, existing code to copy the pattern from.
-3. **Files Modified.** Leave empty.
+3. **Verification.** Leave empty until you check the implementation.
+4. **Files Modified.** Leave empty until you stage the story changes.
 
 Metadata: `name`, `description` (one sentence), `lifecycle: draft`, `story-points`, `references` (the files to
 open first).
@@ -81,17 +82,25 @@ Present the epic README and the story list with point estimates. A human moves t
 
 ## Execute a story
 
-Only when it is `ready`.
+Start only when the epic and story are `ready`. Follow the [story execution procedure](../../specification/epics/README.md#executing-a-story).
 
 1. Set `lifecycle: in-progress`.
 2. Read the story, its references, and the decision records its epic lists; the implementation must conform
    to them. You should not need the planning conversation; if you do, the story is
    underspecified. Stop and say so.
-3. Implement. Run lint and tests.
-4. Tick each acceptance criterion as it is met.
-5. Fill Files Modified from `git diff --name-only`, marking each `(new)` or `(modified)`.
-6. Set `lifecycle: completed`.
-7. Commit the story file together with the code: one story, one commit.
+3. Implement the story. Run the required tests and lint checks. In **Verification**, record the exact command
+   or repeatable manual steps for each acceptance criterion and the result you observed. Tick a criterion
+   when the result confirms it. If a required check fails or has not run, report the story as `in-progress`.
+4. Run `git status --short`. Stage only the files for this story, including new files and deletions.
+   Run `git diff --cached --name-status --find-renames` and check that every staged path belongs to this
+   story. In **Files Modified**, list each changed path except this story record. Include deleted paths and
+   both paths for each rename.
+5. When all criteria are met and all required checks pass, propose `lifecycle: completed` in the story file.
+   Stage the updated record. Commit it with the implementation in one commit. Compare Files Modified with
+   `git show --format= --name-status --find-renames <story-commit>`. If review changes the implementation,
+   rerun the affected checks, update the record, and check the revised commit.
+6. Report the story as `in-progress` until the implementation merges into the default branch. The merge
+   makes `completed` effective.
 
 Stay inside the story. Work it did not describe goes in a new story.
 
@@ -102,7 +111,7 @@ Stay inside the story. Work it did not describe goes in a new story.
 | `draft` | Being planned | Author |
 | `ready` | Reviewed and approved | A human reviewer |
 | `in-progress` | Implementation begun | Implementer |
-| `completed` | Criteria met, tests pass, merged, Files Modified filled | Implementer |
+| `completed` | Required checks passed, criteria verified, file inventory checked, and implementation merged into the default branch | Implementer proposes the change in the story commit |
 | `abandoned` | Stopped by decision; kept for audit with a one-line reason | Whoever decides |
 
 When the last story completes, set the epic to `completed` and the feature to `active`.
