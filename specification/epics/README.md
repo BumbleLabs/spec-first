@@ -125,7 +125,9 @@ Record all three in the epic README. Flag removal is itself a story, usually the
 
 Transitions:
 
-- **draft → ready**: a human reviews for clarity, feasibility, and alignment with the parent requirements.
+- **draft → ready** requires two reviews. First, each draft story must pass an
+  [adversarial story review](../../.claude/skills/refine-change/SKILL.md#adversarial-story-review).
+  A human then reviews the epic and stories for clarity, feasibility, and alignment with the parent requirements.
 - **ready → in-progress**: a developer or agent begins work and updates the lifecycle field.
 - **in-progress → completed** takes effect when the verified story commit lands on the default branch.
   The `completed` value in the commit under review proposes this change.
@@ -145,6 +147,8 @@ Transitions:
 1. Create `NN<letter>-story-name.md` from [`specification/epics/story-template.md`](story-template.md) with `lifecycle: draft`.
 2. Write acceptance criteria first, then implementation notes and references.
 3. Leave Verification and Files Modified empty until you have results to record.
+4. Give the draft and its references to a fresh junior engineer reviewer on a different model.
+   Revise the story until the reviewer returns `PASS`. Keep it in `draft` until a human approves it.
 
 ### Executing a story
 

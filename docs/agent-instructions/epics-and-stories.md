@@ -77,8 +77,12 @@ open first).
 
 ## Gate
 
-Present the epic README and the story list with point estimates. A human moves the epic and stories from
-`draft` to `ready`. An agent does not set `ready` on its own work.
+Run [adversarial story review](../../.claude/skills/refine-change/SKILL.md#adversarial-story-review) on
+each draft. The primary model refines it as the technical lead. A different model reviews it as a junior
+engineer. Resolve its blocking questions and repeat the review before seeking approval.
+
+When each story passes, present the epic README, story links, point estimates, and verdicts.
+Only a human moves the epic and stories from `draft` to `ready`.
 
 ## Execute a story
 

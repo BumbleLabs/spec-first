@@ -12,7 +12,7 @@ guide: what to do and in what order. The guides hold the rationale. A person new
 | Create or update a feature file | [features.md](features.md) | `specification/features/README.md` |
 | Record or supersede a technical decision | [decisions.md](decisions.md) | `specification/decisions/README.md` |
 | Write, revise, or retire a requirement | [requirements.md](requirements.md) and [id-allocation.md](id-allocation.md) | `specification/requirements/README.md`, `docs/process/concurrent-branches-and-id-collisions.md` |
-| Plan an epic or write a story after requirements approval | [epics-and-stories.md](epics-and-stories.md) | `specification/epics/README.md` |
+| Plan an epic, write a story, or review a draft story for ambiguity | [epics-and-stories.md](epics-and-stories.md) | `specification/epics/README.md` |
 | Implement a `ready` story in its human-approved epic | [Execute a story](epics-and-stories.md#execute-a-story) | `specification/epics/README.md` |
 | Compact the requirements corpus | [consolidation.md](consolidation.md) | `docs/process/requirements-consolidation.md`; run the [`consolidate-requirements`](../../.claude/skills/consolidate-requirements/SKILL.md) skill |
 | Extract a baseline or set the process up in a repository | [bootstrap-and-adoption.md](bootstrap-and-adoption.md) | `docs/process/adopting-in-a-new-repo.md`, `docs/process/end-to-end-workflow.md` Part 1; run the [`extract-requirements`](../../.claude/skills/extract-requirements/SKILL.md) skill |
@@ -85,6 +85,7 @@ Requirements documents use a compact timestamp; epic folders use a dotted date. 
 | `specification/epics/` | One folder per epic, `epic-readme-template.md`, `story-template.md` |
 | `specification/decisions/` | Decision records, `decision-template.md`, `decision-index.md` |
 | `.claude/skills/` | The executable procedures: `refine-change`, `extract-requirements`, `consolidate-requirements` |
+| [`.claude/agents/junior-story-reviewer.md`](../../.claude/agents/junior-story-reviewer.md) | The independent reviewer for draft stories |
 | `src/` | The software the specification describes |
 | `docs/process/` | Process guides that span more than one directory |
 | `docs/examples/tideline/` | Worked example for a fictional store; illustration only, never part of the corpus |

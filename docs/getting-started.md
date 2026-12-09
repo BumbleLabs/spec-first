@@ -66,7 +66,13 @@ holding small, ordered **stories**. Each story is small enough to implement in o
 without the others, and sits behind a feature flag. Each has acceptance criteria and notes detailed enough
 for an agent that has not seen this conversation.
 
-**Gate 3: you review the plan and move the epic from `draft` to `ready`.**
+The primary model acts as the technical lead and writes each story. A different model reads it as a junior
+engineer who missed planning. For example, the junior engineer might ask, “The test sends the payment
+notification twice. What must happen if both copies arrive at the same time?” The lead checks the decision
+record and revises the criterion to require one entitlement when the calls overlap. A fresh reviewer checks
+the revised story.
+
+**At gate 3, after each story passes, you review the plan and decide whether to move the epic and stories to `ready`.**
 
 ### 5. Build
 

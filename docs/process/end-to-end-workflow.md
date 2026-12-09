@@ -155,7 +155,10 @@ Use the epic README template to draft the plan. Open the story template when you
    and decisions.
 3. **Decompose into stories** of 0–3 points, ordered so each is independently mergeable. Write acceptance
    criteria and implementation notes concrete enough for an agent with no conversational memory.
-4. **Human review** moves the epic and stories from `draft` to `ready`.
+4. **Review each draft story for ambiguity.** The primary model acts as the technical lead. A different
+   model reviews the story as a junior engineer. The lead revises the story until it passes a fresh
+   [adversarial story review](../../.claude/skills/refine-change/SKILL.md#adversarial-story-review).
+5. **Human review** moves the approved epic and stories from `draft` to `ready`.
 
 ### Step 3: Implementation
 
